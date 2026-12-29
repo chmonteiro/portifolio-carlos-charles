@@ -36,6 +36,8 @@ Uma família, Archivo (variável em peso e largura), mais JetBrains Mono só par
 ## Componentes
 
 - Botões em pílula: `primary` (laranja), `secondary` (borda), `ink` (escuro sobre laranja). Altura 44–48 px.
+- Vitrine de projetos: `src/data/covers.ts` define a ordem; o primeiro card ocupa a linha inteira, os demais em duas colunas. Capa 3:2 no topo, zoom de 1,03 e fio laranja no hover (500 ms).
+- Capas em `src/assets/projects/<slug>.webp` (1800×1200) e `<slug>-900.webp`. Telas reais do projeto com dados fictícios, sem recolorir a interface; o laranja CH entra só no cenário. Sem tela real, ilustração do fluxo, identificada no card.
 - Cards em `surface-1`, borda `line`, raio 20 px; hover troca a borda para `line-strong`.
 - Listas e grades separadas por linhas de 1 px (`gap-px` sobre `bg-line`), sem sombras decorativas.
 - Sem eyebrows, numeração de seções, vidro decorativo, texto em gradiente ou brilho neon.

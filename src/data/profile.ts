@@ -96,11 +96,30 @@ const ref = {
   portfolio: { name: 'Este portfólio', href: 'https://github.com/chmonteiro/portifolio-carlos-charles', external: true },
 } satisfies Record<string, ProjectRef>
 
-/* Projetos web, sem estudo de caso: aparecem em "Outros projetos". */
-export type WebProject = { name: string; kind: string; text: string; stack: string[]; links: { label: string; href: string }[]; note?: string }
+/* Projetos sem estudo de caso próprio. `slug` é o nome da capa em src/assets/projects. */
+export type WebProject = { slug: string; name: string; kind: string; text: string; stack: string[]; links: { label: string; href: string }[]; note?: string }
 
 export const webProjects: WebProject[] = [
   {
+    slug: 'finance-chang',
+    name: 'Finance Chang',
+    kind: 'Aplicativo · Finanças pessoais',
+    text: 'Gestão financeira pessoal e familiar para web e iPhone, com um só código: contas, cartões, lançamentos, metas, investimentos e conexão com bancos por Open Finance.',
+    stack: ['Expo', 'React Native', 'TypeScript', 'Supabase'],
+    links: [],
+    note: 'Código em repositório privado.',
+  },
+  {
+    slug: 'freteiros',
+    name: 'Freteiros',
+    kind: 'Módulo da LS Plataform · Logística',
+    text: 'Controle do transporte terceirizado: viagens, frete por KM, abastecimentos, pedágios e fechamento por quinzena, com indicadores e recibo em PDF.',
+    stack: ['Python', 'FastAPI', 'pandas', 'Supabase', 'Chart.js'],
+    links: [],
+    note: 'Código em repositório privado.',
+  },
+  {
+    slug: 'veritus-tech',
     name: 'Veritus Tech',
     kind: 'Landing page',
     text: 'Landing page de uma empresa de infraestrutura de TI em São Paulo: apresenta os serviços e conduz o visitante até o contato. Construída do zero, com tema escuro, layout responsivo e metadados para busca e redes sociais.',
@@ -111,6 +130,7 @@ export const webProjects: WebProject[] = [
     ],
   },
   {
+    slug: 'beatriz-tomagnini',
     name: 'Portfólio Beatriz Tomagnini',
     kind: 'Landing page',
     text: 'Landing page de portfólio para uma profissional de Jornalismo, Comunicação e Moda.',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { caseHref, parseRoute } from './route'
 import { cases } from '../data/cases'
+import { coverFile, covers } from '../data/covers'
 import { links, techGroups, webProjects } from '../data/profile'
 
 describe('parseRoute', () => {
@@ -42,5 +43,10 @@ describe('dados do portfólio', () => {
       if (c.status === 'publicado') expect(c.validation.length * c.results.length).toBeGreaterThan(0)
       else expect(c.pending?.length).toBeGreaterThan(0)
     }
+  })
+
+  it('todo projeto tem uma capa, nos dois tamanhos, e toda capa tem um projeto', () => {
+    expect(covers.map((c) => c.slug).sort()).toEqual([...slugs, ...webProjects.map((p) => p.slug)].sort())
+    for (const { slug } of covers) expect([coverFile(slug), coverFile(slug, '-900')]).not.toContain(undefined)
   })
 })
