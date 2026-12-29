@@ -118,7 +118,7 @@ export const cases: CaseStudy[] = [
     title: 'LS Plataform: indicadores comerciais',
     kind: 'Sistema web · ETL · API',
     summary:
-      'Plataforma web que substitui um painel montado em Power Query: importa os relatórios do ERP, consolida tudo com Python e entrega indicadores comerciais conforme o perfil de acesso de cada usuário.',
+      'Plataforma web que substitui um painel montado em Power Query: importa os relatórios do ERP, consolida tudo com Python e entrega indicadores comerciais conforme o perfil de acesso de cada usuário. O módulo Freteiros controla viagens, frete por KM, abastecimentos e o fechamento de cada quinzena.',
     status: 'publicado',
     role: 'Desenvolvimento ponta a ponta: ETL, API, banco de dados, telas, testes e deploy.',
     context:
@@ -183,7 +183,7 @@ export const cases: CaseStudy[] = [
     stack: ['Python', 'pandas', 'FastAPI', 'SQL', 'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Alpine.js', 'Chart.js', 'Docker', 'pytest'],
     confidentiality:
       'Sistema de cliente com login: código e acesso são privados. Nenhum dado, nome ou valor real é exibido aqui.',
-    pending: ['Tempo de atualização do painel antes e depois da plataforma: ainda não medido.', 'Capturas de tela com dados fictícios.'],
+    pending: ['Tempo de atualização do painel antes e depois da plataforma: ainda não medido.'],
   },
   {
     slug: 'siga',

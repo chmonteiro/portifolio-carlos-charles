@@ -24,7 +24,7 @@ export function Projects() {
           const web = webProjects.find((p) => p.slug === slug)
           const p = study ? { name: study.title, kind: study.kind, text: study.summary, stack: study.stack } : web
           if (!p) return null
-          const featured = i === 0
+          const featured = i < 2
           return (
             <motion.li
               key={slug}
@@ -33,20 +33,20 @@ export function Projects() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, ease }}
               className={`group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-1 transition-colors duration-200 hover:border-line-strong ${
-                featured ? 'split:col-span-2 split:grid split:grid-cols-[1.7fr_1fr]' : ''
+                featured ? `split:col-span-2 wide:grid ${i % 2 ? 'wide:grid-cols-[1fr_1.7fr]' : 'wide:grid-cols-[1.7fr_1fr]'}` : ''
               }`}
             >
-              <div className={`relative aspect-3/2 overflow-hidden bg-surface-2 ${featured ? 'split:self-center' : ''}`}>
+              <div className={`relative overflow-hidden bg-surface-2 ${featured && i % 2 ? 'wide:order-2' : ''}`}>
                 <img
                   src={coverFile(slug)}
                   srcSet={`${coverFile(slug, '-900')} 900w, ${coverFile(slug)} 1800w`}
-                  sizes={featured ? '(min-width: 1200px) 740px, (min-width: 820px) 60vw, 100vw' : '(min-width: 1200px) 570px, (min-width: 820px) 50vw, 100vw'}
+                  sizes={featured ? '(min-width: 1200px) 740px, (min-width: 1100px) 62vw, 100vw' : '(min-width: 1200px) 570px, (min-width: 820px) 50vw, 100vw'}
                   width={1800}
                   height={1200}
                   loading="lazy"
                   decoding="async"
                   alt={alt}
-                  className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out)] motion-safe:[@media(hover:hover)]:group-hover:scale-[1.03]"
+                  className="aspect-3/2 min-h-full w-full object-cover object-right transition-transform duration-500 ease-[var(--ease-out)] motion-safe:[@media(hover:hover)]:group-hover:scale-[1.03]"
                 />
                 <span
                   aria-hidden

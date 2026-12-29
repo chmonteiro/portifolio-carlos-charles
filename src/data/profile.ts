@@ -110,15 +110,6 @@ export const webProjects: WebProject[] = [
     note: 'Código em repositório privado.',
   },
   {
-    slug: 'freteiros',
-    name: 'Freteiros',
-    kind: 'Módulo da LS Plataform · Logística',
-    text: 'Controle do transporte terceirizado: viagens, frete por KM, abastecimentos, pedágios e fechamento por quinzena, com indicadores e recibo em PDF.',
-    stack: ['Python', 'FastAPI', 'pandas', 'Supabase', 'Chart.js'],
-    links: [],
-    note: 'Código em repositório privado.',
-  },
-  {
     slug: 'veritus-tech',
     name: 'Veritus Tech',
     kind: 'Landing page',

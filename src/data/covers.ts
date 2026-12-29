@@ -3,21 +3,16 @@ const files = import.meta.glob<string>('../assets/projects/*.webp', { eager: tru
 
 type Cover = { slug: string; alt: string; note?: string }
 
-/* Ordem da vitrine: o primeiro ocupa a linha inteira. */
+/* Ordem da vitrine: os dois primeiros ocupam a linha inteira. */
 export const covers: Cover[] = [
   {
     slug: 'ls-plataform',
-    alt: 'LS Plataform em um notebook, com gráficos de títulos vencidos e faturamento por região, e no celular, com os indicadores da carteira.',
+    alt: 'LS Plataform em um notebook, com gráficos de títulos vencidos e faturamento por região, e no celular, com o módulo Freteiros: viagens e valor dos fretes da quinzena.',
     note: 'Telas reais, dados fictícios',
   },
   {
     slug: 'finance-chang',
     alt: 'Três celulares com o Finance Chang: extrato, resumo com saldo atual e metas.',
-    note: 'Telas reais, dados fictícios',
-  },
-  {
-    slug: 'freteiros',
-    alt: 'Duas telas do módulo Freteiros: gráfico de fretes por quinzena e lista de viagens com KM, valor do frete e status.',
     note: 'Telas reais, dados fictícios',
   },
   {
