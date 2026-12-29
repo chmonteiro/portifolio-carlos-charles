@@ -50,18 +50,19 @@ const drawn: Partial<Record<IconKey, React.ReactNode>> = {
   ),
 }
 
+/* Ícone de 28px; com várias marcas (HTML, CSS, JS) elas ficam lado a lado e menores. */
 export function ItemIcon({ icon }: { icon: IconKey }) {
   const srcs = official[icon]
   if (srcs)
     return (
-      <span className="flex h-[46px] items-center gap-1" aria-hidden>
+      <span className="flex h-7 items-center gap-0.5" aria-hidden>
         {srcs.map((src) => (
-          <img key={src} src={src} alt="" width={srcs.length > 1 ? 30 : 46} height={46} className={srcs.length > 2 ? 'h-[28px] w-auto' : 'h-[38px] w-auto'} />
+          <img key={src} src={src} alt="" width={20} height={28} loading="lazy" className={srcs.length > 2 ? 'h-[15px] w-auto' : srcs.length > 1 ? 'h-5 w-auto' : 'h-7 w-auto'} />
         ))}
       </span>
     )
   return (
-    <span className="block size-[46px]" aria-hidden>
+    <span className="block size-7" aria-hidden>
       {drawn[icon]}
     </span>
   )

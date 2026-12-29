@@ -1,16 +1,34 @@
 import { useEffect } from 'react'
-import { hero, phases } from '../../data/profile'
+import { motion, useReducedMotion } from 'motion/react'
+import { ArrowDown } from 'lucide-react'
+import { cases } from '../../data/cases'
+import { hero, profile } from '../../data/profile'
 import { scrollToPhase } from '../../lib/scroll'
-import { Button, Kbd } from '../ui/Button'
-import { Phase } from '../layout/Phase'
+import { MARK_PATHS } from '../brand/markPaths'
+import { Button } from '../ui/Button'
 
-const saves = phases.slice(1)
+const ease = [0.23, 1, 0.32, 1] as const
+const published = cases.filter((c) => c.status === 'publicado').length
 
-/* Fase 00: proposta de valor, "Iniciar jornada" (também pela tecla Enter no topo) e atalhos de save. */
+// Entrada única por visita: o título lidera (passos que encolhem), apoio vem em seguida.
+const rise = (delay: number, y: number, duration = 0.6) => ({
+  initial: { opacity: 0, y },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration, ease },
+})
+
+const status = [
+  { label: 'Especialização', value: 'Análise de dados · Desenvolvimento web' },
+  { label: 'Base', value: profile.region },
+  { label: 'Missões concluídas', value: `${published} estudos de caso publicados` },
+]
+
 export function Hero() {
+  const reduce = useReducedMotion()
+
   useEffect(() => {
+    // Enter no topo da página leva aos projetos (Enter num controle mantém a ação dele).
     const onKey = (e: KeyboardEvent) => {
-      // Só no topo da página e sem foco em um controle (Enter num botão já tem ação própria).
       const target = e.target as HTMLElement
       if (e.key !== 'Enter' || window.scrollY > 80 || target.closest('a, button, input, textarea')) return
       e.preventDefault()
@@ -20,45 +38,85 @@ export function Hero() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const lines = [...hero.title.map((t) => ({ t, accent: false })), { t: hero.titleAccent, accent: true }]
+
   return (
-    <Phase id="inicio" eyebrow={hero.eyebrow} className="pt-[clamp(72px,10vw,120px)] pb-[clamp(72px,9vw,110px)]">
-      <h1 id="inicio-title" className="mt-6 font-display text-[clamp(40px,9vw,96px)] leading-[.98] font-extrabold tracking-tight">
-        {hero.title.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
+    <section id="inicio" tabIndex={-1} aria-labelledby="inicio-title" className="relative overflow-hidden outline-none">
+      {/* Símbolo CH em linha, desenhado uma vez na entrada. A barra do H é o único traço laranja. */}
+      <svg
+        viewBox="-1 -1 34 34"
+        aria-hidden
+        className="pointer-events-none absolute top-20 -right-[28%] h-[44%] w-auto text-line-strong split:top-[6%] split:-right-[6%] split:h-[92%]"
+      >
+        {MARK_PATHS.map((d, i) => (
+          <motion.path
+            key={d}
+            d={d}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={0.12}
+            initial={reduce ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ delay: 0.15 + i * 0.2, duration: 1.4, ease }}
+          />
         ))}
-        <span className="block text-accent">{hero.titleAccent}</span>
-      </h1>
+        <motion.path
+          d="M22 13.5h5v5h-5z"
+          fill="none"
+          className="stroke-accent"
+          strokeWidth={0.2}
+          initial={reduce ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ delay: 1.1, duration: 0.6, ease }}
+        />
+      </svg>
 
-      <p className="mt-7 max-w-[56ch] text-base leading-[1.6] text-muted sm:text-lg">{hero.text}</p>
+      <div className="container-ch relative flex min-h-[calc(100svh-4rem)] flex-col justify-end pt-20 pb-14 sm:pb-20">
+        <h1 id="inicio-title" className="display text-[clamp(46px,11vw,152px)]">
+          {lines.map(({ t, accent }, i) => (
+            <motion.span key={t} className={`block ${accent ? 'text-accent' : ''}`} {...rise([0, 0.09, 0.16][i], 16)}>
+              {t}
+            </motion.span>
+          ))}
+        </h1>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Button onClick={() => scrollToPhase('projetos')}>
-          Iniciar jornada <Kbd>Enter</Kbd>
-        </Button>
-        <Button variant="secondary" onClick={() => scrollToPhase('contato')}>
-          Ir direto ao contato
-        </Button>
+        <div className="mt-10 grid gap-10 split:mt-14 split:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] split:items-end">
+          <div>
+            <motion.p className="max-w-[52ch] text-lg leading-relaxed text-fg-2 sm:text-xl" {...rise(0.24, 8, 0.5)}>
+              {hero.text}
+            </motion.p>
+            <motion.div className="mt-8 flex flex-wrap gap-3" {...rise(0.3, 6, 0.5)}>
+              <Button onClick={() => scrollToPhase('projetos')}>
+                Ver projetos <ArrowDown aria-hidden className="size-4" />
+              </Button>
+              <Button variant="secondary" onClick={() => scrollToPhase('contato')}>
+                Fale comigo
+              </Button>
+            </motion.div>
+          </div>
+
+          <motion.dl
+            className="rounded-[var(--radius-card)] border border-line bg-surface-1/80 p-5 backdrop-blur-sm sm:p-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.36, duration: 0.5, ease }}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+              <dt className="meta text-sm text-fg-3">Status</dt>
+              <dd className="flex items-center gap-2 text-sm font-semibold">
+                <span aria-hidden className="size-2 rounded-full bg-accent" />
+                Disponível para vagas e projetos
+              </dd>
+            </div>
+            {status.map((s) => (
+              <div key={s.label} className="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-0 last:pb-0">
+                <dt className="meta text-sm text-fg-3">{s.label}</dt>
+                <dd className="text-right text-sm text-fg">{s.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
       </div>
-
-      <ul className="mt-10 grid max-w-[820px] grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]" aria-label="Atalhos de fase">
-        {saves.map((p, i) => (
-          <li key={p.id}>
-            <a
-              href={`#${p.id}`}
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToPhase(p.id)
-              }}
-              className="glass block px-4 py-3 transition duration-150 hover:border-accent"
-            >
-              <span className="block font-mono text-[11px] tracking-[.12em] text-muted uppercase">Fase 0{i + 1}</span>
-              <span className="mt-1 block font-display text-sm font-bold">{p.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Phase>
+    </section>
   )
 }

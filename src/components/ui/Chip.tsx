@@ -1,3 +1,3 @@
 export const Chip = ({ children }: { children: string }) => (
-  <li className="rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-fg">{children}</li>
+  <li className="meta rounded-full border border-line px-3 py-1 text-[13px] text-fg-2">{children}</li>
 )

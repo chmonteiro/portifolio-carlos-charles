@@ -21,22 +21,22 @@ export const links = {
 }
 
 export const hero = {
-  eyebrow: 'Portfólio · Temporada 2026',
   title: ['Dados', 'que viram'],
   titleAccent: 'decisão.',
-  text: 'Sou Carlos Charles, analista de dados e desenvolvedor em São Paulo. Automatizo relatórios, construo ETLs e crio interfaces web. Aperte iniciar e veja os projetos.',
+  text: 'Sou Carlos Charles, analista de dados e desenvolvedor web em São Paulo. Automatizo relatórios, construo ETLs e crio sistemas que transformam planilhas em indicadores confiáveis.',
 }
 
-/* Ordem das fases = ordem das seções na página e no HUD. */
-export const phases = [
-  { id: 'inicio', label: 'Início' },
+/* Seções da página, na ordem do scroll. As que têm label aparecem na navegação. */
+export const sections = [
+  { id: 'inicio', label: '' },
   { id: 'projetos', label: 'Projetos' },
-  { id: 'tecnologias', label: 'Tecnologias' },
+  { id: 'habilidades', label: 'Habilidades' },
   { id: 'sobre', label: 'Sobre' },
+  { id: 'experiencia', label: 'Experiência' },
   { id: 'contato', label: 'Contato' },
 ] as const
 
-export type PhaseId = (typeof phases)[number]['id']
+export type SectionId = (typeof sections)[number]['id']
 
 /* Parágrafos da bio. Trechos entre ** ficam em destaque laranja. */
 export const bio = [
@@ -47,26 +47,33 @@ export const bio = [
   'Estou cursando Banco de Dados na Faculdade Descomplica. Próxima missão: crescer em análise de dados e desenvolvimento, em times de Dados, BI ou Desenvolvimento.',
 ]
 
-export type Mission = { when: string; active: boolean; org: string; text: string }
+export type Mission = { period: string; status: string; active: boolean; org: string; role: string; text: string }
 
+/* Trajetória, da mais recente para a mais antiga. */
 export const missions: Mission[] = [
   {
-    when: 'Mai 2025 · Em andamento',
+    period: 'Mai 2025 – atual',
+    status: 'Atual',
     active: true,
     org: 'Geosaúde Gerenciadora',
-    text: 'Administrativo em Saúde | Dados e Relatórios. ETL em Power Query (M) consolidando 5 centrais de regulação.',
+    role: 'Administrativo em Saúde · Dados e Relatórios',
+    text: 'ETL em Power Query (M) consolidando 5 centrais de regulação.',
   },
   {
-    when: 'Paralelo · Em andamento',
+    period: 'Em paralelo',
+    status: 'Em andamento',
     active: true,
     org: 'Freelancer',
+    role: 'Sites e automações para clientes',
     text: 'Sites, landing pages e automações de planilhas para clientes.',
   },
   {
-    when: '2023 – 2025 · Concluída',
+    period: '2023 – 2025',
+    status: 'Concluída',
     active: false,
     org: '2FIT Comercial',
-    text: 'Auxiliar Administrativo. Estoque e marketplaces via ERP Bling.',
+    role: 'Auxiliar Administrativo',
+    text: 'Estoque e marketplaces via ERP Bling.',
   },
 ]
 

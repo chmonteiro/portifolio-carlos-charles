@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-/* Fase visível detectada por IntersectionObserver numa faixa no centro da tela. */
-export function useActivePhase(ids: readonly string[]) {
+/* Seção visível detectada por IntersectionObserver numa faixa no centro da tela. */
+export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState(ids[0])
   useEffect(() => {
     const observer = new IntersectionObserver(

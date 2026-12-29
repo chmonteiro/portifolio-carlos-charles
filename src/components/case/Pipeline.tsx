@@ -1,13 +1,13 @@
-/* Fluxo da solução como uma sequência numerada e conectada (vertical no celular, em grade no desktop). */
+/* Fluxo da solução: a ordem é informação, então os passos são numerados. */
 export function Pipeline({ steps }: { steps: { title: string; text: string }[] }) {
   return (
-    <ol className="grid gap-3 sm:grid-cols-2">
+    <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
       {steps.map((s, i) => (
-        <li key={s.title} className="glass relative flex gap-4 p-4">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent font-mono text-xs font-medium text-bg">{i + 1}</span>
+        <li key={s.title} className="flex gap-4 bg-surface-1 p-5 sm:[&:last-child:nth-child(odd)]:col-span-2">
+          <span className="meta tabular grid size-8 shrink-0 place-items-center rounded-full border border-accent text-sm text-accent">{i + 1}</span>
           <div>
-            <p className="font-bold">{s.title}</p>
-            <p className="mt-1 text-sm leading-[1.6] text-muted">{s.text}</p>
+            <p className="font-semibold text-fg">{s.title}</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-fg-2">{s.text}</p>
           </div>
         </li>
       ))}

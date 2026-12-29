@@ -1,24 +1,22 @@
 import type { ReactNode } from 'react'
 
-/* Seção numerada do estudo de caso ("02 · Problema original"). */
-export function CaseSection({ n, title, children }: { n: number; title: string; children: ReactNode }) {
-  const id = `secao-${n}`
+/* Seção do estudo de caso: título à esquerda, conteúdo à direita no desktop. */
+export function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="grid gap-4 border-t border-line py-10 split:grid-cols-[220px_minmax(0,1fr)] split:gap-10">
-      <h2 id={id} className="font-display text-lg font-bold">
-        <span className="mb-1 block font-mono text-[11px] font-medium tracking-[.12em] text-accent">{String(n).padStart(2, '0')}</span>
+    <section aria-labelledby={id} className="grid gap-5 border-t border-line py-12 split:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] split:gap-12">
+      <h2 id={id} className="heading text-2xl">
         {title}
       </h2>
-      <div className="min-w-0 text-[15px] leading-[1.7] text-fg/90 sm:text-base">{children}</div>
+      <div className="min-w-0 text-[17px] leading-relaxed text-fg-2">{children}</div>
     </section>
   )
 }
 
 /* Lista com marcador laranja, usada em problema, regras, validação e resultados. */
 export const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="space-y-3">
+  <ul className="space-y-3.5">
     {items.map((t) => (
-      <li key={t} className="flex gap-3">
+      <li key={t} className="flex gap-3.5">
         <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent" />
         <span>{t}</span>
       </li>
